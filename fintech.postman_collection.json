@@ -1,0 +1,1444 @@
+{
+  "info": {
+    "_postman_id": "e7f1d577-7928-4759-b1cf-9100057b263e",
+    "name": "fintech",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "50460757"
+  },
+  "item": [
+    {
+      "name": "user",
+      "item": [
+        {
+          "name": "register",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = JSON.parse(responseBody);\r",
+                  "var token = jsonData[\"data\"][\"token\"];\r",
+                  "// pm.environment.set(\"token\", token);\r",
+                  "pm.collectionVariables.set(\"token\", token);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "name",
+                  "value": "ahmed",
+                  "description": "required | string | max:191",
+                  "type": "text",
+                  "uuid": "d8192c61-dea9-472f-869f-701f9f4ab064"
+                },
+                {
+                  "key": "email",
+                  "value": "ahmed@gmail.com",
+                  "description": "required | email",
+                  "type": "text",
+                  "uuid": "5aad6e75-edde-4610-b4d0-2a4ae4973378"
+                },
+                {
+                  "key": "password",
+                  "value": "12345678",
+                  "description": "required | min: 8",
+                  "type": "text",
+                  "uuid": "1f0f8914-2c07-47dd-87ae-87531f2caf10"
+                },
+                {
+                  "key": "password_confirmation",
+                  "value": "12345678",
+                  "description": "required | confirmed password",
+                  "type": "text",
+                  "uuid": "b35a5e16-d99d-4375-9e4d-0f8dd11e26ce"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base-url}}auth/register",
+              "host": [
+                "{{base-url}}auth"
+              ],
+              "path": [
+                "register"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "name",
+                      "value": "mohamed",
+                      "description": "required | string | max:191",
+                      "type": "text",
+                      "uuid": "d8192c61-dea9-472f-869f-701f9f4ab064"
+                    },
+                    {
+                      "key": "email",
+                      "value": "mohamed@gmail.com",
+                      "description": "required | email",
+                      "type": "text",
+                      "uuid": "5aad6e75-edde-4610-b4d0-2a4ae4973378"
+                    },
+                    {
+                      "key": "password",
+                      "value": "12345678",
+                      "description": "required | min: 8",
+                      "type": "text",
+                      "uuid": "1f0f8914-2c07-47dd-87ae-87531f2caf10"
+                    },
+                    {
+                      "key": "password_confirmation",
+                      "value": "12345678",
+                      "description": "required | confirmed password",
+                      "type": "text",
+                      "uuid": "b35a5e16-d99d-4375-9e4d-0f8dd11e26ce"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base-url}}auth/register",
+                  "host": [
+                    "{{base-url}}auth"
+                  ],
+                  "path": [
+                    "register"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "nginx/1.25.2"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Accept-Encoding"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.2.29"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 29 Jan 2026 13:47:39 GMT"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "gzip"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"key\": \"success\",\n    \"msg\": \"User created successfully\",\n    \"data\": {\n        \"id\": 1,\n        \"name\": \"mohamed\",\n        \"email\": \"mohamed@gmail.com\",\n        \"token\": \"1|K99HITyRCa2SzogbnEW6qh4ofPfVsJg0zkPm8vPiee246f02\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = JSON.parse(responseBody);\r",
+                  "var token = jsonData[\"data\"][\"token\"];\r",
+                  "pm.collectionVariables.set(\"token\", token);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "mohamed@gmail.com",
+                  "description": "required | email",
+                  "type": "text",
+                  "uuid": "5aad6e75-edde-4610-b4d0-2a4ae4973378"
+                },
+                {
+                  "key": "password",
+                  "value": "12345678",
+                  "description": "required | min: 8",
+                  "type": "text",
+                  "uuid": "1f0f8914-2c07-47dd-87ae-87531f2caf10"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base-url}}auth/v1/login",
+              "host": [
+                "{{base-url}}auth"
+              ],
+              "path": [
+                "v1",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "logout",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": []
+            },
+            "url": {
+              "raw": "{{base-url}}auth/v1/logout",
+              "host": [
+                "{{base-url}}auth"
+              ],
+              "path": [
+                "v1",
+                "logout"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Account",
+      "item": [
+        {
+          "name": "get My Accounts",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": []
+            },
+            "url": {
+              "raw": "{{base-url}}accounts/my_accounts",
+              "host": [
+                "{{base-url}}accounts"
+              ],
+              "path": [
+                "my_accounts"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": []
+                },
+                "url": {
+                  "raw": "{{base-url}}accounts/my_accounts",
+                  "host": [
+                    "{{base-url}}accounts"
+                  ],
+                  "path": [
+                    "my_accounts"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "nginx/1.25.2"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Accept-Encoding"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.2.29"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 29 Jan 2026 14:08:55 GMT"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "gzip"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"key\": \"success\",\n    \"msg\": \"get Data successfully\",\n    \"data\": [\n        {\n            \"id\": 1,\n            \"account_number\": \"1234567891234568\",\n            \"balance\": \"0.00\"\n        }\n    ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "show",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": []
+            },
+            "url": {
+              "raw": "{{base-url}}accounts/show/:id",
+              "host": [
+                "{{base-url}}accounts"
+              ],
+              "path": [
+                "show",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": []
+                },
+                "url": {
+                  "raw": "{{base-url}}accounts/show/:id",
+                  "host": [
+                    "{{base-url}}accounts"
+                  ],
+                  "path": [
+                    "show",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "nginx/1.25.2"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Accept-Encoding"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.2.29"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 29 Jan 2026 14:07:36 GMT"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "gzip"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"key\": \"success\",\n    \"msg\": \"get Data successfully\",\n    \"data\": {\n        \"id\": 1,\n        \"account_number\": \"1234567891234568\",\n        \"balance\": \"0.00\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "add account",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "account_number",
+                  "value": "1234567891234567",
+                  "description": "required | numeric |digits:16| unique",
+                  "type": "text",
+                  "uuid": "9a46bf5e-85e9-4789-8d17-2e025ccf2e8d"
+                },
+                {
+                  "key": "balance",
+                  "value": "500",
+                  "description": "required | numeric",
+                  "type": "text",
+                  "uuid": "e7978cfe-1ab1-4474-b1f4-5c0dc47a90ba"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base-url}}accounts/add",
+              "host": [
+                "{{base-url}}accounts"
+              ],
+              "path": [
+                "add"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "unique account",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "account_number",
+                      "value": "1234567891234568",
+                      "description": "required | numeric |digits:16| unique",
+                      "type": "text",
+                      "uuid": "9a46bf5e-85e9-4789-8d17-2e025ccf2e8d"
+                    },
+                    {
+                      "key": "balance",
+                      "value": "0",
+                      "description": "required | numeric",
+                      "type": "text",
+                      "uuid": "e7978cfe-1ab1-4474-b1f4-5c0dc47a90ba"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base-url}}accounts/add",
+                  "host": [
+                    "{{base-url}}accounts"
+                  ],
+                  "path": [
+                    "add"
+                  ]
+                }
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "nginx/1.25.2"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.2.29"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 29 Jan 2026 13:56:03 GMT"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"key\": \"fail\",\n    \"msg\": \"The account number has already been taken.\"\n}"
+            },
+            {
+              "name": "balance greater than 0",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "account_number",
+                      "value": "1234567891234567",
+                      "description": "required | numeric |digits:16| unique",
+                      "type": "text",
+                      "uuid": "9a46bf5e-85e9-4789-8d17-2e025ccf2e8d"
+                    },
+                    {
+                      "key": "balance",
+                      "value": "0",
+                      "description": "required | numeric",
+                      "type": "text",
+                      "uuid": "e7978cfe-1ab1-4474-b1f4-5c0dc47a90ba"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base-url}}accounts/add",
+                  "host": [
+                    "{{base-url}}accounts"
+                  ],
+                  "path": [
+                    "add"
+                  ]
+                }
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "nginx/1.25.2"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.2.29"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 29 Jan 2026 13:56:31 GMT"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"key\": \"fail\",\n    \"msg\": \"The balance field must be at least 1.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "update balance",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "balance",
+                  "value": "1000",
+                  "description": "required | numeric | min:1",
+                  "type": "text",
+                  "uuid": "e7978cfe-1ab1-4474-b1f4-5c0dc47a90ba"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base-url}}accounts/update_balance/:id",
+              "host": [
+                "{{base-url}}accounts"
+              ],
+              "path": [
+                "update_balance",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "balance fail",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "balance",
+                      "value": "0",
+                      "description": "required | numeric | min:1",
+                      "type": "text",
+                      "uuid": "e7978cfe-1ab1-4474-b1f4-5c0dc47a90ba"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base-url}}accounts/update_balance/:id",
+                  "host": [
+                    "{{base-url}}accounts"
+                  ],
+                  "path": [
+                    "update_balance",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "nginx/1.25.2"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.2.29"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 29 Jan 2026 14:38:25 GMT"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"key\": \"fail\",\n    \"msg\": \"The amount field is required.\"\n}"
+            },
+            {
+              "name": "success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "balance",
+                      "value": "1000",
+                      "description": "required | numeric | min:1",
+                      "type": "text",
+                      "uuid": "e7978cfe-1ab1-4474-b1f4-5c0dc47a90ba"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base-url}}accounts/update_balance/:id",
+                  "host": [
+                    "{{base-url}}accounts"
+                  ],
+                  "path": [
+                    "update_balance",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "nginx/1.25.2"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Accept-Encoding"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.2.29"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 29 Jan 2026 14:47:26 GMT"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "gzip"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"key\": \"success\",\n    \"msg\": \"update balance successfully\",\n    \"data\": {\n        \"id\": 1,\n        \"account_number\": \"1234567891234568\",\n        \"balance\": \"1000.00\"\n    }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Transfer",
+      "item": [
+        {
+          "name": "Make Tranfer",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "form_account_id",
+                  "value": "1",
+                  "type": "text",
+                  "uuid": "cd68330c-9e34-44d6-bd60-0b2c26bc47b4",
+                  "description": "requried | exists:accounts,id"
+                },
+                {
+                  "key": "to_account_id",
+                  "value": "1",
+                  "description": "requried | exists:accounts,id",
+                  "type": "text",
+                  "uuid": "bfaec170-4ca3-40b9-8cba-65208aacc1cc"
+                },
+                {
+                  "key": "amount",
+                  "value": "1.2",
+                  "description": "required|numeric|min:1",
+                  "type": "text",
+                  "uuid": "bbee9e31-0c35-42c8-a71e-2ef1e7f10ab6"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base-url}}transactions/money_transfer",
+              "host": [
+                "{{base-url}}transactions"
+              ],
+              "path": [
+                "money_transfer"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "accounts not found",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "form_account_id",
+                      "value": "Arti",
+                      "type": "text",
+                      "uuid": "cd68330c-9e34-44d6-bd60-0b2c26bc47b4",
+                      "description": "requried | exists:accounts,id"
+                    },
+                    {
+                      "key": "to_account_id",
+                      "value": "aaa",
+                      "description": "requried | exists:accounts,id",
+                      "type": "text",
+                      "uuid": "bfaec170-4ca3-40b9-8cba-65208aacc1cc"
+                    },
+                    {
+                      "key": "amount",
+                      "value": "fff",
+                      "description": "required|numeric|min:1",
+                      "type": "text",
+                      "uuid": "bbee9e31-0c35-42c8-a71e-2ef1e7f10ab6"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base-url}}transactions/money_transfer",
+                  "host": [
+                    "{{base-url}}transactions"
+                  ],
+                  "path": [
+                    "money_transfer"
+                  ]
+                }
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "nginx/1.25.2"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.2.29"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 29 Jan 2026 14:22:58 GMT"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"key\": \"fail\",\n    \"msg\": \"The selected form account id is invalid.\"\n}"
+            },
+            {
+              "name": "success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "form_account_id",
+                      "value": "2",
+                      "type": "text",
+                      "uuid": "cd68330c-9e34-44d6-bd60-0b2c26bc47b4",
+                      "description": "requried | exists:accounts,id"
+                    },
+                    {
+                      "key": "to_account_id",
+                      "value": "1",
+                      "description": "requried | exists:accounts,id",
+                      "type": "text",
+                      "uuid": "bfaec170-4ca3-40b9-8cba-65208aacc1cc"
+                    },
+                    {
+                      "key": "amount",
+                      "value": "100",
+                      "description": "required|numeric|min:1",
+                      "type": "text",
+                      "uuid": "bbee9e31-0c35-42c8-a71e-2ef1e7f10ab6"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base-url}}transactions/money_transfer",
+                  "host": [
+                    "{{base-url}}transactions"
+                  ],
+                  "path": [
+                    "money_transfer"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "nginx/1.25.2"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Accept-Encoding"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.2.29"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 29 Jan 2026 15:23:44 GMT"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "gzip"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"key\": \"success\",\n    \"msg\": \"transfer successfully\",\n    \"data\": {\n        \"id\": 11,\n        \"ref\": \"503b029e-4811-408d-b2ad-b05d3c4f9bd9\",\n        \"amount\": \"100.00\",\n        \"status\": \"success\",\n        \"response\": \"transfer successfully\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "history",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": []
+            },
+            "url": {
+              "raw": "{{base-url}}transactions/history/:accountId",
+              "host": [
+                "{{base-url}}transactions"
+              ],
+              "path": [
+                "history",
+                ":accountId"
+              ],
+              "variable": [
+                {
+                  "key": "accountId",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": []
+                },
+                "url": {
+                  "raw": "{{base-url}}transactions/history/:accountId",
+                  "host": [
+                    "{{base-url}}transactions"
+                  ],
+                  "path": [
+                    "history",
+                    ":accountId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "accountId",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "nginx/1.25.2"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Accept-Encoding"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.2.29"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 29 Jan 2026 15:18:00 GMT"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "gzip"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"key\": \"success\",\n    \"msg\": \"fetched successfully\",\n    \"data\": [\n        {\n            \"id\": 4,\n            \"ref\": \"d9599633-c0a7-43cb-8450-f17691a39eab\",\n            \"amount\": \"1.20\",\n            \"status\": \"failed\",\n            \"response\": \"Source and destination accounts are the same\"\n        },\n        {\n            \"id\": 3,\n            \"ref\": \"a13fe06e-aee3-44ca-b902-bafe6c201780\",\n            \"amount\": \"1.20\",\n            \"status\": \"failed\",\n            \"response\": \"Undefined property: App\\\\Services\\\\MoneyTransferService::$rules\"\n        },\n        {\n            \"id\": 2,\n            \"ref\": \"5d0d8147-f8c2-4e1f-86f2-12382c806b26\",\n            \"amount\": \"1.20\",\n            \"status\": \"failed\",\n            \"response\": \"Undefined property: App\\\\Services\\\\MoneyTransferService::$rules\"\n        },\n        {\n            \"id\": 1,\n            \"ref\": \"a5b426b9-4570-4abb-91a9-df085612baca\",\n            \"amount\": \"1.20\",\n            \"status\": \"failed\",\n            \"response\": \"Undefined property: App\\\\Services\\\\MoneyTransferService::$rules\"\n        }\n    ]\n}"
+            },
+            {
+              "name": "success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": []
+                },
+                "url": {
+                  "raw": "{{base-url}}transactions/history/:accountId",
+                  "host": [
+                    "{{base-url}}transactions"
+                  ],
+                  "path": [
+                    "history",
+                    ":accountId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "accountId",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Server",
+                  "value": "nginx/1.25.2"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Accept-Encoding"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.2.29"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 29 Jan 2026 15:25:40 GMT"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "gzip"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"key\": \"success\",\n    \"msg\": \"fetched successfully\",\n    \"data\": [\n        {\n            \"id\": 11,\n            \"ref\": \"503b029e-4811-408d-b2ad-b05d3c4f9bd9\",\n            \"amount\": \"100.00\",\n            \"status\": \"success\",\n            \"response\": \"transfer successfully\"\n        },\n        {\n            \"id\": 10,\n            \"ref\": \"a098f9c9-4e26-4260-b4eb-76ee7bc6aa6b\",\n            \"amount\": \"1000.00\",\n            \"status\": \"failed\",\n            \"response\": \"Insufficient balance\"\n        },\n        {\n            \"id\": 9,\n            \"ref\": \"91a2e921-e800-485f-96f9-b1f5307839c5\",\n            \"amount\": \"1000.00\",\n            \"status\": \"failed\",\n            \"response\": \"Insufficient balance\"\n        },\n        {\n            \"id\": 8,\n            \"ref\": \"2630b344-776d-48f3-801a-1098586cf5ed\",\n            \"amount\": \"1000.00\",\n            \"status\": \"failed\",\n            \"response\": \"Insufficient balance\"\n        },\n        {\n            \"id\": 7,\n            \"ref\": \"f3946401-4650-488e-abad-182004b4e1e7\",\n            \"amount\": \"1000.00\",\n            \"status\": \"failed\",\n            \"response\": \"Insufficient balance\"\n        },\n        {\n            \"id\": 6,\n            \"ref\": \"962dc52c-adc4-4655-a47d-fc0d8a4bb01d\",\n            \"amount\": \"1000.00\",\n            \"status\": \"failed\",\n            \"response\": \"Insufficient balance\"\n        },\n        {\n            \"id\": 5,\n            \"ref\": \"48128b29-6141-41cc-b197-617376eb162a\",\n            \"amount\": \"1000.00\",\n            \"status\": \"failed\",\n            \"response\": \"Insufficient balance\"\n        },\n        {\n            \"id\": 4,\n            \"ref\": \"d9599633-c0a7-43cb-8450-f17691a39eab\",\n            \"amount\": \"1.20\",\n            \"status\": \"failed\",\n            \"response\": \"Source and destination accounts are the same\"\n        },\n        {\n            \"id\": 3,\n            \"ref\": \"a13fe06e-aee3-44ca-b902-bafe6c201780\",\n            \"amount\": \"1.20\",\n            \"status\": \"failed\",\n            \"response\": \"Source and destination accounts are the same\"\n        },\n        {\n            \"id\": 2,\n            \"ref\": \"5d0d8147-f8c2-4e1f-86f2-12382c806b26\",\n            \"amount\": \"1.20\",\n            \"status\": \"failed\",\n            \"response\": \"Source and destination accounts are the same\"\n        },\n        {\n            \"id\": 1,\n            \"ref\": \"a5b426b9-4570-4abb-91a9-df085612baca\",\n            \"amount\": \"1.20\",\n            \"status\": \"failed\",\n            \"response\": \"Source and destination accounts are the same\"\n        }\n    ]\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base-url",
+      "value": "http://rag-system.test/api/"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}
